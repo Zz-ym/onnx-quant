@@ -1,0 +1,23 @@
+======================================================================
+训练开始 09:57:18 | train=(12000, 32, 32, 3) val=(10000, 32, 32, 3)
+教师 ResNet50: 23.52M 参数, ImageNet 权重命中 264/320 张量
+[teacher] epoch 01/4 loss=1.3754 kd=0.000 elapsed=459s
+[teacher] epoch 02/4 loss=0.7641 kd=0.000 elapsed=891s
+[teacher] epoch 03/4 loss=0.5079 kd=0.000 elapsed=1313s
+[teacher] epoch 04/4 loss=0.2954 kd=0.000 elapsed=1746s
+教师微调完成: val_top1 = 90.14%  (1990s)
+学生 ResNet18: 11.17M 参数
+[baseline] epoch 01/5 loss=1.3471 kd=0.000 elapsed=131s
+[baseline] epoch 02/5 loss=0.9190 kd=0.000 elapsed=258s
+[baseline] epoch 03/5 loss=0.6059 kd=0.000 elapsed=389s
+[baseline] epoch 04/5 loss=0.4173 kd=0.000 elapsed=517s
+[baseline] epoch 05/5 loss=0.2550 kd=0.000 elapsed=646s
+基线学生: val_top1 = 88.55%
+[kd] epoch 01/5 loss=3.1232 kd=2.173 elapsed=243s
+[kd] epoch 02/5 loss=1.4337 kd=1.665 elapsed=491s
+[kd] epoch 03/5 loss=0.8408 kd=0.878 elapsed=746s
+[kd] epoch 04/5 loss=0.5784 kd=0.432 elapsed=996s
+[kd] epoch 05/5 loss=0.4468 kd=0.571 elapsed=1246s
+蒸馏学生: val_top1 = 88.70%
+>>> 蒸馏提升 +0.15 个点 (88.55% -> 88.70%)
+总耗时 4199s

@@ -1,0 +1,37 @@
+# ============================================================
+# 依赖清单
+# 版本均为本项目 sandbox 内实际验证通过的版本（python 3.12.13, Linux x86_64, 纯 CPU）
+# ============================================================
+
+# ---------- A. 最小集：只想跑 selfcheck / 加载并评测已有 ONNX ----------
+# 这一组就够（selfcheck.py 只 import onnx / onnxruntime / numpy）
+onnx==1.23.2
+onnxruntime==1.32.0
+numpy==2.5.5
+
+# ---------- B. 量化必需：FP16 转换 + INT8 QDQ 静态量化 ----------
+# quantize.py 里 float16 / quantize_static 都来自这个包
+onnxconverter-common==1.16.0
+
+# ---------- C. 完整复现训练才需要（约 1.5GB 下载）----------
+# CPU wheel，务必带 --index-url，否则会拉到 CUDA 版本（多 2GB+）
+#   pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+torchvision==0.29.2
+
+# prepare_data.py 走 torchvision.datasets 时用到（torchvision 会带上 pillow）
+pillow>=10.0.0
+
+# ---------- 说明 ----------
+# 1) 推荐安装顺序：先 A+B，跑通 selfcheck.py，再装 C 去复现训练。
+# 2) 全部安装（CPU 版）：
+#      pip install onnx==1.23.2 onnxruntime==1.32.0 numpy==2.5.5 \
+#                  onnxconverter-common==1.16.0 pillow
+#      pip install torch==2.15.0 torchvision==0.29.2 \
+#                  --index-url https://download.pytorch.org/whl/cpu
+# 3) 国内网络慢时换镜像（已验证可用）：
+#      pip install -r requirements.txt -i https://mirrors.cloud.tencent.com/pypi/simple
+# 4) numpy 2.x 环境里，某些无关包（gensim / numba / scipy 旧版）可能报
+#    ABI 冲突警告。本项目的脚本不受影响，可忽略。
+# 5) 不需要 GPU，不需要 CUDA，不需要 onnxscript
+#    （export_onnx.py 显式用 dynamo=False 走 TorchScript 导出器，正是为了绕开 onnxscript）。

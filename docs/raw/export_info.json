@@ -1,0 +1,13 @@
+{
+  "onnx_path": "/mnt/work/proj/out/resnet18_fp32.onnx",
+  "opset": 13,
+  "size_mb": 42.61604690551758,
+  "max_abs_diff_vs_torch": 9.5367431640625e-07,
+  "checker_passed": true,
+  "input_names": [
+    "input"
+  ],
+  "output_names": [
+    "logits"
+  ]
+}

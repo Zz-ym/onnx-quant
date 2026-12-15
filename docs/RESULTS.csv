@@ -1,0 +1,6 @@
+variant,file,top1_pct,p50_ms,p95_ms,mean_ms,throughput_img_s,size_mb,providers,graph_opt
+FP32,resnet18_fp32.onnx,88.7,3.53,3.662,3.494,358.7,42.62,CPUExecutionProvider,ORT_ENABLE_ALL
+FP16,resnet18_fp16.onnx,88.71,3.458,3.66,3.478,355.3,21.32,CPUExecutionProvider,ORT_ENABLE_ALL
+INT8-dynamic,resnet18_int8_dynamic.onnx,88.78,18.403,25.565,19.632,47.8,10.71,CPUExecutionProvider,ORT_ENABLE_ALL
+INT8-static-perchannel,resnet18_int8_static.onnx,88.69,0.908,1.078,0.935,1338.9,10.77,CPUExecutionProvider,ORT_ENABLE_ALL
+INT8-static-pertensor,resnet18_int8_static_pertensor.onnx,88.8,1.017,1.04,1.014,1315.9,10.71,CPUExecutionProvider,ORT_ENABLE_ALL

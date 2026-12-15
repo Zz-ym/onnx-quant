@@ -1,0 +1,14 @@
+{
+  "fp16": {
+    "path": "/mnt/work/proj/out/resnet18_fp16.onnx",
+    "size_mb": 21.315906524658203
+  },
+  "int8_dynamic": {
+    "path": "/mnt/work/proj/out/resnet18_int8_dynamic.onnx",
+    "size_mb": 10.706192016601562
+  },
+  "int8_static": {
+    "path": "/mnt/work/proj/out/resnet18_int8_static.onnx",
+    "size_mb": 10.76751708984375
+  }
+}

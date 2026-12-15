@@ -1,0 +1,80 @@
+{
+  "threads": 2,
+  "val_size": 10000,
+  "delay_batch": 1,
+  "note": "延迟=batch1 单张 CPU 推理；精度=10000 张验证集 top1；体积=onnx 文件字节数",
+  "fusion_compare": [
+    {
+      "graph_opt": "ORT_ENABLE_ALL",
+      "p50_ms": 3.371,
+      "p95_ms": 3.567
+    },
+    {
+      "graph_opt": "ORT_DISABLE_ALL",
+      "p50_ms": 5.73,
+      "p95_ms": 6.031
+    }
+  ],
+  "rows": [
+    {
+      "variant": "FP32",
+      "file": "resnet18_fp32.onnx",
+      "top1_pct": 88.7,
+      "p50_ms": 3.53,
+      "p95_ms": 3.662,
+      "mean_ms": 3.494,
+      "throughput_img_s": 358.7,
+      "size_mb": 42.62,
+      "providers": "CPUExecutionProvider",
+      "graph_opt": "ORT_ENABLE_ALL"
+    },
+    {
+      "variant": "FP16",
+      "file": "resnet18_fp16.onnx",
+      "top1_pct": 88.71,
+      "p50_ms": 3.458,
+      "p95_ms": 3.66,
+      "mean_ms": 3.478,
+      "throughput_img_s": 355.3,
+      "size_mb": 21.32,
+      "providers": "CPUExecutionProvider",
+      "graph_opt": "ORT_ENABLE_ALL"
+    },
+    {
+      "variant": "INT8-dynamic",
+      "file": "resnet18_int8_dynamic.onnx",
+      "top1_pct": 88.78,
+      "p50_ms": 18.403,
+      "p95_ms": 25.565,
+      "mean_ms": 19.632,
+      "throughput_img_s": 47.8,
+      "size_mb": 10.71,
+      "providers": "CPUExecutionProvider",
+      "graph_opt": "ORT_ENABLE_ALL"
+    },
+    {
+      "variant": "INT8-static-perchannel",
+      "file": "resnet18_int8_static.onnx",
+      "top1_pct": 88.69,
+      "p50_ms": 0.908,
+      "p95_ms": 1.078,
+      "mean_ms": 0.935,
+      "throughput_img_s": 1338.9,
+      "size_mb": 10.77,
+      "providers": "CPUExecutionProvider",
+      "graph_opt": "ORT_ENABLE_ALL"
+    },
+    {
+      "variant": "INT8-static-pertensor",
+      "file": "resnet18_int8_static_pertensor.onnx",
+      "top1_pct": 88.8,
+      "p50_ms": 1.017,
+      "p95_ms": 1.04,
+      "mean_ms": 1.014,
+      "throughput_img_s": 1315.9,
+      "size_mb": 10.71,
+      "providers": "CPUExecutionProvider",
+      "graph_opt": "ORT_ENABLE_ALL"
+    }
+  ]
+}

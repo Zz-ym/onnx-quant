@@ -1,0 +1,14 @@
+{
+  "T": 4.0,
+  "alpha": 0.7,
+  "teacher_epochs": 4,
+  "student_epochs": 5,
+  "train_size": 12000,
+  "val_size": 10000,
+  "lr_teacher": 0.02,
+  "lr_student": 0.04,
+  "teacher_top1": 0.9014,
+  "student_baseline_top1": 0.8855,
+  "student_kd_top1": 0.887,
+  "delta_pp": 0.15000000000000568
+}
